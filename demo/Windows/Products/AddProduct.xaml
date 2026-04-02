@@ -13,8 +13,14 @@
             <StackPanel Orientation="Horizontal" 
                     Margin="5">
                 <TextBox Width="120"
-                     Name="BoxName"/>
+                    Name="BoxName"/>
                 <Label Content="Название"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" 
+                    Margin="5">
+                <TextBox Width="120"
+                    Name="BoxArticul"/>
+                <Label Content="Артикуль"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" 
                     Margin="5">

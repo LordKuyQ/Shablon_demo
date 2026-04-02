@@ -32,6 +32,7 @@ namespace demo.Windows.Products
             if (string.IsNullOrWhiteSpace(BoxDescription.Text) ||
                 string.IsNullOrWhiteSpace(BoxDiscount.Text) ||
                 string.IsNullOrWhiteSpace(BoxName.Text) ||
+                string.IsNullOrWhiteSpace(BoxArticul.Text) ||
                 string.IsNullOrWhiteSpace(BoxPrice.Text) ||
                 string.IsNullOrWhiteSpace(BoxUnit.Text))
             {
@@ -44,7 +45,9 @@ namespace demo.Windows.Products
                 if (name == null)
                 {
                     context.ProductNames.Add(new ProductName() { Id = context.ProductNames.Max(q => q.Id) + 1, Name = BoxName.Text });
+                    context.SaveChanges();
                     name = context.ProductNames.FirstOrDefault(q => q.Name == BoxName.Text);
+                    
                 }
                 //тут идёт присвоение id как как в таблице я забыл установить автоикремент для поля ID,
                 //поэтому я делаю это руками (так делать не надо)
@@ -52,6 +55,7 @@ namespace demo.Windows.Products
                 {
                     Id = context.Products.Max(q => q.Id) + 1,//Так делать если автоикремент в бд не сделан
                     Name = name,
+                    Article = BoxArticul.Text,
                     Category = context.Categories.FirstOrDefault(q => q.Name == BoxCategory.SelectedItem.ToString()),
                     Description = BoxDescription.Text,
                     Manufacturer = context.Manufacturers.FirstOrDefault(q => q.Name == BoxManufacturer.SelectedItem.ToString()),
